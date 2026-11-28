@@ -16,6 +16,7 @@ export const site = {
   insurance: "Fully Insured",
   experience: "Family-owned for over 25 years",
   mapsHref: "https://maps.google.com/?q=147+East+Zimmer+Drive,+Walnutport,+PA",
+  googleReviewHref: "https://g.page/r/CcnyaLpWTNK5EAI/review",
 } as const;
 
 export const siteUrl = "https://www.afhvacservice.com";

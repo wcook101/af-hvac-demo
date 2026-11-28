@@ -4,6 +4,7 @@ import { Contact } from "@/components/Contact";
 import { Dealers } from "@/components/Dealers";
 import { InfinityFeature } from "@/components/InfinitySystem";
 import { FinancingPromo } from "@/components/FinancingPromo";
+import { GoogleReview } from "@/components/GoogleReview";
 import { Hero } from "@/components/Hero";
 import { ServiceArea } from "@/components/ServiceArea";
 import { Services } from "@/components/Services";
@@ -24,6 +25,7 @@ export default function Home() {
       <WhyChoose />
       <ServiceArea />
       <Contact />
+      <GoogleReview />
     </main>
   );
 }
