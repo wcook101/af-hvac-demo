@@ -6,10 +6,26 @@ import { PageCta } from "@/components/PageCta";
 import { PageHeader } from "@/components/PageHeader";
 import { PageSection } from "@/components/PageSection";
 import { pageMeta, serviceJsonLd } from "@/lib/seo";
+import { carrierSideDischargeVrfUrl } from "@/lib/site";
 
-const title = "Side-Discharge Heating & Cooling | A&F HVAC | Walnutport, PA";
+const title = "Carrier Side-Discharge VRF Systems | A&F HVAC | Walnutport, PA";
 const description =
-  "A&F HVAC installs side-discharge heating and cooling systems in Walnutport and throughout Lehigh, Northampton, and Carbon counties, PA.";
+  "A&F HVAC can review Carrier side-discharge VRF systems for heating and cooling across several rooms or zones in Walnutport and throughout Lehigh, Northampton, and Carbon counties, PA.";
+
+const photos = [
+  {
+    src: "/images/carrier-side-discharge-single.jpg",
+    caption: "Single-fan side-discharge unit",
+  },
+  {
+    src: "/images/carrier-side-discharge-dual-a.jpg",
+    caption: "Dual-fan side-discharge unit",
+  },
+  {
+    src: "/images/carrier-side-discharge-dual-b.jpg",
+    caption: "Dual-fan side-discharge unit",
+  },
+] as const;
 
 export const metadata = pageMeta(title, description, "/side-discharge-heating-and-cooling");
 
@@ -18,97 +34,100 @@ export default function SideDischargePage() {
     <main id="main">
       <JsonLd
         data={serviceJsonLd(
-          "Side-discharge heating and cooling installation",
+          "Carrier side-discharge VRF",
           description,
           "/side-discharge-heating-and-cooling",
         )}
       />
       <PageHeader
-        eyebrow="Compact outdoor equipment"
-        title="Side-Discharge Heating and Cooling"
-        crumb="Side-Discharge Systems"
+        eyebrow="Carrier VRF equipment"
+        title="Carrier Side-Discharge VRF Systems"
+        crumb="Carrier Side-Discharge VRF"
         path="/side-discharge-heating-and-cooling"
+        primaryHref="/contact#estimate"
+        primaryLabel="Request an Estimate"
       >
         <p>
-          A side-discharge system uses an outdoor cabinet that sends air out through the side, rather
-          than straight up through the top the way many traditional condensers do. A&amp;F HVAC installs
-          this equipment for heating and cooling projects in Lehigh, Northampton, and Carbon counties.
+          Carrier side-discharge VRF systems use a side-facing outdoor fan and can connect one outdoor
+          unit to multiple indoor units. That makes them an option for projects that need heating and
+          cooling across several rooms or zones. A&amp;F HVAC can review your layout and help you
+          determine which equipment fits your property.
         </p>
       </PageHeader>
 
-      <DealerSection />
-
-      <section className="px-4 py-16 md:px-6 md:py-20">
-        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div>
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-cream">
-              Why the cabinet shape matters
-            </h2>
-            <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
-              <p>
-                The practical difference is where the air leaves the outdoor unit and how the cabinet is
-                shaped. Side discharge is often built as a lower, more compact outdoor unit. That can
-                make it easier to place where a taller top-discharge condenser is a poor fit, including
-                spots with limited overhead clearance.
-              </p>
-              <p>
-                Clearance still depends on the equipment and the property. Discharged air needs an open
-                path, and the unit still has to sit on a sound base with the line set and electrical
-                work the installation requires. A&amp;F HVAC looks at the location before recommending
-                this style of system.
-              </p>
-            </div>
-          </div>
-          <div className="relative min-h-80 overflow-hidden rounded-3xl border border-white/10">
-            <Image
-              src="/images/service-side-discharge.jpg"
-              alt="Compact outdoor heating and cooling unit with a side-facing fan on an exterior wall."
-              fill
-              sizes="(min-width: 1024px) 20rem, 100vw"
-              className="object-cover"
-            />
-          </div>
+      <section className="px-4 py-12 md:px-6 md:py-16">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-cream">
+            Side-discharge outdoor units
+          </h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+            {photos.map((photo) => (
+              <li key={photo.src} className="overflow-hidden rounded-3xl border border-white/10 bg-panel">
+                <div className="relative aspect-square bg-white">
+                  <Image
+                    src={photo.src}
+                    alt={photo.caption}
+                    fill
+                    sizes="(min-width: 640px) 22rem, 100vw"
+                    className="object-contain p-3"
+                  />
+                </div>
+                <p className="px-4 py-3 text-sm font-semibold text-cream">{photo.caption}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm leading-relaxed text-muted">Product photographs: Carrier.</p>
         </div>
       </section>
 
-      <PageSection title="Heating and cooling projects" tone="deep">
+      <DealerSection />
+
+      <PageSection title="One outdoor unit, several indoor units">
         <p>
-          Side-discharge equipment is used for heating and cooling installations. Some projects pair the
-          outdoor unit with ducted indoor equipment. A ductless project, with an indoor unit mounted in
-          the room, is a related but separate installation and is described on the{" "}
-          <Link href="/ductless-mini-splits" className="text-copper hover:underline">
-            ductless mini-split page
-          </Link>
-          .
+          The outdoor fan faces the side of the cabinet. One outdoor unit can connect to more than one
+          indoor unit, so the same system can serve several rooms or zones. A&amp;F HVAC looks at the
+          layout before recommending equipment.
         </p>
         <p>
-          The system selected for a house depends on the existing ducts, the space around the outdoor
-          unit, and whether the job is a replacement or new equipment. A&amp;F HVAC does not assign
-          efficiency, sound, or capacity figures on this page. Those belong to the model chosen for the
-          property.
+          The photographs show Carrier side-discharge outdoor units. This page does not list capacities,
+          ratings, or which catalog configurations A&amp;F HVAC installs. Those details stay on{" "}
+          <a
+            href={carrierSideDischargeVrfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-copper hover:underline"
+          >
+            Carrier’s VRF outdoor-unit catalog
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          , and A&amp;F HVAC confirms the equipment for a property during the estimate.
         </p>
       </PageSection>
 
-      <PageSection title="Where this option is considered">
+      <PageSection title="Reviewed for the property" tone="deep">
         <p>
-          Homeowners ask about side-discharge equipment when the side yard is tight, when something
-          overhead limits a traditional condenser, or when a lower outdoor cabinet simply fits the
-          property better. It is one installation option alongside conventional{" "}
+          Whether a Carrier side-discharge VRF system fits depends on the building, the rooms that need
+          heating and cooling, and where an outdoor unit can sit. A&amp;F HVAC can compare it with other
+          options, including{" "}
+          <Link href="/ductless-mini-splits" className="text-copper hover:underline">
+            ductless mini-splits
+          </Link>
+          ,{" "}
           <Link href="/heating" className="text-copper hover:underline">
             heating
-          </Link>{" "}
-          and{" "}
+          </Link>
+          , and{" "}
           <Link href="/air-conditioning" className="text-copper hover:underline">
             air conditioning
-          </Link>{" "}
-          systems.
+          </Link>
+          .
         </p>
         <p>
           <Link href="/financing" className="text-copper hover:underline">
             Financing
           </Link>{" "}
           may be available for qualifying major installation projects. Mention that when you request an
-          estimate. Service is available in{" "}
+          estimate. Service is available from Walnutport throughout{" "}
           <Link href="/service-area#lehigh-county" className="text-copper hover:underline">
             Lehigh County
           </Link>
@@ -125,8 +144,8 @@ export default function SideDischargePage() {
       </PageSection>
 
       <PageCta
-        title="Request a side-discharge estimate"
-        text="Tell A&F HVAC about the property, the current equipment, and where an outdoor unit could sit. Call 610-704-4419 or send the estimate form."
+        title="Request an estimate"
+        text="Tell A&F HVAC about the property and the rooms or zones that need heating and cooling. Call 610-704-4419 or send the estimate form."
         estimateHref="/contact#estimate"
       />
     </main>

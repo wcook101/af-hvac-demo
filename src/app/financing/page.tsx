@@ -55,7 +55,7 @@ export default function FinancingPage() {
           </Link>
           , and{" "}
           <Link href="/side-discharge-heating-and-cooling" className="text-copper hover:underline">
-            side-discharge heating and cooling systems
+            Carrier side-discharge VRF systems
           </Link>
           .
         </p>

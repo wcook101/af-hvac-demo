@@ -113,7 +113,7 @@ export default function HeatPumpsPage() {
           </Link>
           , and{" "}
           <Link href="/side-discharge-heating-and-cooling" className="text-copper hover:underline">
-            side-discharge heating and cooling
+            Carrier side-discharge VRF
           </Link>
           . Service covers{" "}
           <Link href="/service-area" className="text-copper hover:underline">

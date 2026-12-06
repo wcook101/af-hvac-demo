@@ -13,7 +13,7 @@ export function Services() {
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
             Repairs, service, maintenance, and installation for heating, air conditioning, heat
-            pumps, and refrigeration, including ductless mini-split and side-discharge systems, plus
+            pumps, and refrigeration, including ductless mini-splits and Carrier side-discharge VRF, plus
             professional water heater installation.
           </p>
         </div>
@@ -23,18 +23,26 @@ export function Services() {
             <li key={service.href}>
               <Link
                 href={service.href}
-                className="group grid h-full overflow-hidden rounded-3xl border border-white/10 bg-panel shadow-xl shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-copper/40 sm:grid-cols-5"
+                className={`group grid h-full overflow-hidden rounded-3xl border border-white/10 bg-panel shadow-xl shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-copper/40 ${"image" in service ? "sm:grid-cols-5" : ""}`}
               >
-                <div className="relative min-h-52 sm:col-span-2 sm:min-h-full">
-                  <Image
-                    src={service.image}
-                    alt={service.alt}
-                    fill
-                    sizes="(min-width: 1024px) 18rem, 100vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-col justify-center p-6 sm:col-span-3 md:p-8">
+                {"image" in service ? (
+                  <div
+                    className={`relative min-h-52 sm:col-span-2 sm:min-h-full ${"fit" in service && service.fit === "contain" ? "bg-white" : ""}`}
+                  >
+                    <Image
+                      src={service.image}
+                      alt={service.alt}
+                      fill
+                      sizes="(min-width: 1024px) 18rem, 100vw"
+                      className={
+                        "fit" in service && service.fit === "contain"
+                          ? "object-contain p-3"
+                          : "object-cover transition duration-500 group-hover:scale-105"
+                      }
+                    />
+                  </div>
+                ) : null}
+                <div className={`flex flex-col justify-center p-6 md:p-8 ${"image" in service ? "sm:col-span-3" : ""}`}>
                   <p className="font-display text-sm font-semibold tracking-[0.18em] text-copper">
                     {service.number}
                   </p>

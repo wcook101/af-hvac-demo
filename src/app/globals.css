@@ -133,6 +133,22 @@ button:focus-visible {
   animation: rise 0.8s ease both;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-loop-video {
+    display: none !important;
+  }
+}
+
+/* Hide the browser's own playback glyph. If autoplay is blocked, the video is removed and the still hero remains. */
+.hero-loop-video::-webkit-media-controls,
+.hero-loop-video::-webkit-media-controls-enclosure,
+.hero-loop-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Darker behind the left-side headline, light over the technician and condenser. */
 .hero-shade {
   background: linear-gradient(

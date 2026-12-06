@@ -51,7 +51,7 @@ export default function ServiceAreaPage() {
           </Link>
           , and{" "}
           <Link href="/side-discharge-heating-and-cooling" className="text-copper hover:underline">
-            side-discharge heating and cooling
+            Carrier side-discharge VRF
           </Link>{" "}
           are available in the same area. The company is family-owned, fully insured, and has been in
           business for over 25 years.
@@ -155,7 +155,7 @@ export default function ServiceAreaPage() {
               </Link>
               ,{" "}
               <Link href="/side-discharge-heating-and-cooling" className="text-copper hover:underline">
-                side-discharge systems
+                Carrier side-discharge VRF
               </Link>
               , and{" "}
               <Link href="/financing" className="text-copper hover:underline">

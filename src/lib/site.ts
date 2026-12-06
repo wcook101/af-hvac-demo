@@ -23,6 +23,9 @@ export const siteUrl = "https://www.afhvacservice.com";
 
 export const carrierInfinityUrl = "https://www.carrier.com/us/en/residential/infinity-system/";
 
+export const carrierSideDischargeVrfUrl =
+  "https://www.carrier.com/commercial/en/vn/products/vrf-systems/outdoor-units/";
+
 export const infinityServiceName = "Carrier Infinity System";
 
 export const infinityConsultHref = "/contact?interest=carrier-infinity-system#estimate";
@@ -127,12 +130,13 @@ export const services = [
   },
   {
     number: "06",
-    title: "Side-Discharge Heating and Cooling",
-    navLabel: "Side-Discharge Systems",
+    title: "Carrier Side-Discharge VRF Systems",
+    navLabel: "Carrier Side-Discharge VRF",
     href: "/side-discharge-heating-and-cooling",
-    text: "Compact outdoor heating and cooling equipment that sends air out the side of the cabinet.",
-    image: "/images/service-side-discharge.jpg",
-    alt: "Compact outdoor heating and cooling unit with a side-facing fan on an exterior wall.",
+    text: "Carrier side-discharge VRF systems use a side-facing outdoor fan and can connect one outdoor unit to multiple indoor units.",
+    image: "/images/carrier-side-discharge-single.jpg",
+    alt: "Single-fan side-discharge unit",
+    fit: "contain",
   },
   {
     number: "07",

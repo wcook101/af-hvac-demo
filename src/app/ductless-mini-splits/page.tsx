@@ -96,7 +96,7 @@ export default function DuctlessMiniSplitsPage() {
           </Link>{" "}
           installation, or with a{" "}
           <Link href="/side-discharge-heating-and-cooling" className="text-copper hover:underline">
-            side-discharge system
+            Carrier side-discharge VRF system
           </Link>
           , describe the space when you request an estimate.{" "}
           <Link href="/financing" className="text-copper hover:underline">

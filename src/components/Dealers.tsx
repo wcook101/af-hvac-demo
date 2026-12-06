@@ -6,9 +6,10 @@ function DealerCopy() {
     <>
       A&amp;F HVAC offers heating and cooling equipment from Carrier, Whirlpool, and Ducane.{" "}
       <Link href="/side-discharge-heating-and-cooling" className="text-copper hover:underline">
-        Side-discharge systems
+        Carrier side-discharge VRF
       </Link>{" "}
-      are available for installations where they are a good fit for the property. We also service all
+      is an option A&amp;F HVAC can review for projects that need heating and cooling across several rooms
+      or zones. We also service all
       major HVAC brands.
     </>
   );

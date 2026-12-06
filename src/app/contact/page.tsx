@@ -27,7 +27,7 @@ export default function ContactPage() {
             </p>
             <p>
               Heating, air conditioning, heat pumps, and refrigeration include repairs, service, and
-              installation for all major brands, including ductless mini-split and side-discharge systems.
+              installation for all major brands, including ductless mini-splits and Carrier side-discharge VRF.
               A&amp;F HVAC can also discuss the{" "}
               <Link href="/carrier-infinity-system" className="text-copper hover:underline">
                 Carrier Infinity System

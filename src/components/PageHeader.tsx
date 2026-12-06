@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { site } from "@/lib/site";
 
@@ -7,12 +8,16 @@ export function PageHeader({
   crumb,
   path,
   children,
+  primaryHref,
+  primaryLabel = "Request an Estimate",
 }: {
   eyebrow: string;
   title: string;
   crumb: string;
   path: string;
   children: React.ReactNode;
+  primaryHref?: string;
+  primaryLabel?: string;
 }) {
   return (
     <header className="border-b border-white/10 bg-navy-deep px-4 py-16 md:px-6 md:py-20">
@@ -23,9 +28,20 @@ export function PageHeader({
           {title}
         </h1>
         <div className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{children}</div>
-        <a href={site.phoneHref} className="btn-copper mt-8 h-12 px-6">
-          Call Now
-        </a>
+        {primaryHref ? (
+          <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Link href={primaryHref} className="btn-copper h-12 px-6">
+              {primaryLabel}
+            </Link>
+            <a href={site.phoneHref} className="btn-ghost h-12 px-6">
+              Call {site.phoneDisplay}
+            </a>
+          </div>
+        ) : (
+          <a href={site.phoneHref} className="btn-copper mt-8 h-12 px-6">
+            Call Now
+          </a>
+        )}
       </div>
     </header>
   );

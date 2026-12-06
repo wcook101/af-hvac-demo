@@ -60,7 +60,11 @@ export default function AboutPage() {
             </p>
             <p>
               Those services are offered throughout Lehigh, Northampton, and Carbon counties, including
-              ductless mini-split and side-discharge installations. The details live on the{" "}
+              ductless mini-splits and{" "}
+              <Link href="/side-discharge-heating-and-cooling" className="text-copper hover:underline">
+                Carrier side-discharge VRF
+              </Link>
+              . The details live on the{" "}
               <Link href="/service-area" className="text-copper hover:underline">
                 service area
               </Link>{" "}

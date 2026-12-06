@@ -1,8 +1,9 @@
+import { HeroLoop } from "@/components/HeroLoop";
 import { site } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 
-export function Hero() {
+export function Hero({ video = false }: { video?: boolean }) {
   return (
     <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden md:min-h-[calc(100svh-5.25rem)]">
       <Image
@@ -13,6 +14,7 @@ export function Hero() {
         sizes="100vw"
         className="object-cover object-[66%_center] sm:object-[64%_48%] lg:object-[60%_58%]"
       />
+      {video ? <HeroLoop /> : null}
       <div className="hero-shade absolute inset-0" />
 
       <div className="relative z-10 mx-auto w-full min-w-0 max-w-6xl px-4 py-16 md:px-6 md:py-24">
