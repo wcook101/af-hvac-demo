@@ -1,3 +1,4 @@
+import { towns } from "@/lib/towns";
 import type { Metadata } from "next";
 import { serviceAreas, services, site, siteUrl } from "@/lib/site";
 
@@ -27,17 +28,17 @@ const postalAddress = {
   streetAddress: site.street,
   addressLocality: site.city,
   addressRegion: site.region,
+  postalCode: site.postalCode,
   addressCountry: "US",
 };
 
 const businessId = `${siteUrl}/#business`;
 
 const areasServed = [
-  {
-    "@type": "City",
-    name: "Walnutport",
-    containedInPlace: { "@type": "State", name: "Pennsylvania" },
-  },
+  ...Object.values(towns).map(({ name, county }) => ({
+    "@type": "Place",
+    name: `${name}, ${county}, Pennsylvania`,
+  })),
   ...serviceAreas.map((area) => ({
     "@type": "AdministrativeArea",
     name: `${area.name}, Pennsylvania`,
@@ -57,6 +58,17 @@ export const businessJsonLd = {
   telephone: "+1-610-704-4419",
   email: site.email,
   address: postalAddress,
+  sameAs: [site.googleProfile],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "17:00",
+    },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "13:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "00:00", closes: "00:00" },
+  ],
   identifier: {
     "@type": "PropertyValue",
     name: "Pennsylvania contractor license",

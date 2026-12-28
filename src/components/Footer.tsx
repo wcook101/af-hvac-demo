@@ -1,3 +1,4 @@
+import { towns } from "@/lib/towns";
 import Image from "next/image";
 import Link from "next/link";
 import { pageLinks, serviceAreas, services, site } from "@/lib/site";
@@ -34,7 +35,7 @@ export function Footer() {
             <li>
               <a href={site.mapsHref} target="_blank" rel="noopener noreferrer" className="hover:text-copper">
                 {site.street}
-                <span className="block">{site.locality}</span>
+                <span className="block">{site.locality} {site.postalCode}</span>
               </a>
             </li>
             <li>
@@ -73,6 +74,11 @@ export function Footer() {
         <nav aria-label="Footer">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-cream">Explore</p>
           <ul className="mt-4 space-y-2">
+            <li>
+              <Link href="/carrier-infinity-system" className="text-sm text-muted hover:text-copper">
+                Carrier Infinity System
+              </Link>
+            </li>
             {pageLinks.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-sm text-muted hover:text-copper">
@@ -83,6 +89,21 @@ export function Footer() {
           </ul>
         </nav>
       </div>
+
+      <nav aria-label="Communities we serve" className="mx-auto max-w-6xl px-4 pb-10 md:px-6">
+        <p className="border-t border-white/10 pt-6 text-sm font-semibold uppercase tracking-[0.16em] text-cream">
+          Communities We Serve
+        </p>
+        <ul className="mt-2 grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:grid-cols-6">
+          {Object.values(towns).map(({ path, name }) => (
+            <li key={path}>
+              <Link href={path} className="inline-flex min-h-11 items-center text-sm text-muted hover:text-copper hover:underline">
+                {name}, PA
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-6">
