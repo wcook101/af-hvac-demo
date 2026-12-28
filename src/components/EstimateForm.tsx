@@ -10,15 +10,15 @@ const empty = {
   name: "",
   phone: "",
   email: "",
-  service: "",
   message: "",
   leave_blank: "",
 };
 
-export function EstimateForm() {
+export function EstimateForm({ initialService = "" }: { initialService?: (typeof services)[number]["title"] | "" }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [fields, setFields] = useState(empty);
+  const serviceRef = useRef<HTMLSelectElement>(null);
   const feedbackRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -27,10 +27,10 @@ export function EstimateForm() {
 
   useEffect(() => {
     const interest = new URLSearchParams(window.location.search).get("interest");
-    if (interest !== "carrier-infinity-system") return;
-    setFields((current) =>
-      current.service ? current : { ...current, service: infinityServiceName },
-    );
+    const select = serviceRef.current;
+    if (select && !select.value && interest === "carrier-infinity-system") {
+      select.value = infinityServiceName;
+    }
   }, []);
 
   function update(name: keyof typeof empty, value: string) {
@@ -46,7 +46,8 @@ export function EstimateForm() {
       return;
     }
 
-    const parsed = validateEstimate(fields);
+    const request = { ...fields, service: serviceRef.current?.value ?? "" };
+    const parsed = validateEstimate(request);
     if (!parsed.ok) {
       setStatus("error");
       setError("error" in parsed ? parsed.error : "The request was not sent. Please try again.");
@@ -61,7 +62,7 @@ export function EstimateForm() {
       response = await fetch("/api/estimate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(fields),
+        body: JSON.stringify(request),
       });
     } catch {
       setStatus("error");
@@ -72,6 +73,7 @@ export function EstimateForm() {
     const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
     if (response.ok && result?.ok === true) {
       setFields(empty);
+      if (serviceRef.current) serviceRef.current.value = initialService;
       setStatus("success");
       return;
     }
@@ -145,8 +147,9 @@ export function EstimateForm() {
             id="estimate-service"
             name="service"
             required
-            value={fields.service}
-            onChange={(event) => update("service", event.target.value)}
+            ref={serviceRef}
+            defaultValue={initialService}
+            onChange={() => { if (status === "error") setStatus("idle"); }}
             className="field"
           >
             <option value="" disabled>
