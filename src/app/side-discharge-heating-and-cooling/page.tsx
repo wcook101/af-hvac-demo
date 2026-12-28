@@ -89,18 +89,17 @@ export default function SideDischargePage() {
           layout before recommending equipment.
         </p>
         <p>
-          The photographs show Carrier side-discharge outdoor units. This page does not list capacities,
-          ratings, or which catalog configurations A&amp;F HVAC installs. Those details stay on{" "}
+          Compare outdoor unit options in{" "}
           <a
             href={carrierSideDischargeVrfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-copper hover:underline"
+            className="text-copper underline underline-offset-4"
           >
-            Carrier’s VRF outdoor-unit catalog
+            Carrier’s U.S. VRF outdoor-unit catalog
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          , and A&amp;F HVAC confirms the equipment for a property during the estimate.
+          . A&amp;F HVAC will confirm which models are available and suitable for your property during the estimate.
         </p>
       </PageSection>
 

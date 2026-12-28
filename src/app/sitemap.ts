@@ -6,7 +6,7 @@ const priorContentDate = "2026-11-23";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const localPaths = Object.values(towns).map((town) => town.path);
-  const changed = new Set<string>(["/", "/service-area", "/heating", "/air-conditioning", "/refrigeration", ...localPaths]);
+  const changed = new Set<string>(["/", "/service-area", "/side-discharge-heating-and-cooling", "/heating", "/air-conditioning", "/refrigeration", ...localPaths]);
   return [...sitemapPaths, ...localPaths].map((path) => ({
     url: path === "/" ? siteUrl : `${siteUrl}${path}`,
     lastModified: new Date(changed.has(path) ? "2026-12-28" : priorContentDate),

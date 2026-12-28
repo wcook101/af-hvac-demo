@@ -11,6 +11,8 @@ export const site = {
   street: "147 East Zimmer Drive",
   city: "Walnutport",
   region: "PA",
+  postalCode: "18088",
+  googleProfile: "https://www.google.com/maps/search/?api=1&query=A%26F%20HVAC%20Walnutport%20PA&query_place_id=ChIJl7F6djnyrk8RyfJoulZM0rk",
   locality: "Walnutport, Pennsylvania",
   license: "PA LIC 037268",
   insurance: "Fully Insured",
@@ -24,7 +26,7 @@ export const siteUrl = "https://www.afhvacservice.com";
 export const carrierInfinityUrl = "https://www.carrier.com/us/en/residential/infinity-system/";
 
 export const carrierSideDischargeVrfUrl =
-  "https://www.carrier.com/commercial/en/vn/products/vrf-systems/outdoor-units/";
+  "https://www.carrier.com/us/en/commercial/variable-refrigerant-flow/outdoor-units/";
 
 export const infinityServiceName = "Carrier Infinity System";
 

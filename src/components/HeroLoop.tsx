@@ -2,9 +2,6 @@
 
 import { useCallback, useRef, useState } from "react";
 
-const POSTER = "/images/hero.jpg";
-const SRC = "/videos/hero-loop.mp4";
-
 type NetworkInformation = {
   saveData?: boolean;
   effectiveType?: string;
@@ -57,10 +54,17 @@ export function HeroLoop() {
       return;
     }
 
+    // Only request video after checking motion and network preferences.
+    if (!node.hasAttribute("src")) {
+      node.src = window.matchMedia("(max-width: 767px)").matches
+        ? "/videos/hero-mobile-v2.mp4"
+        : "/videos/hero-desktop-v2.mp4";
+    }
+
     let cancelled = false;
     let resumes = 0;
 
-    const useStillImage = () => {
+    const showStillImage = () => {
       if (cancelled) return;
       queueMicrotask(() => setShowVideo(false));
     };
@@ -73,7 +77,7 @@ export function HeroLoop() {
       pending.catch((error: unknown) => {
         const name = error instanceof DOMException || error instanceof Error ? error.name : "";
         if (name === "AbortError" || cancelled) return;
-        useStillImage();
+        showStillImage();
       });
     };
 
@@ -104,14 +108,12 @@ export function HeroLoop() {
     <video
       ref={bindVideo}
       className="hero-loop-video pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-      src={SRC}
       autoPlay
       muted
       loop
       playsInline
       webkit-playsinline="true"
       preload="none"
-      poster={POSTER}
       width={1920}
       height={1080}
       disablePictureInPicture

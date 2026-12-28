@@ -20,7 +20,7 @@ const sourceSans = Source_Sans_3({
 
 const title = "A&F HVAC | Heating, Cooling & Refrigeration | Walnutport, PA";
 const description =
-  "Family-owned A&F HVAC in Walnutport provides heating, cooling, heat pumps, the Carrier Infinity System, ductless mini-splits, Carrier side-discharge VRF, refrigeration, and water heater installation in Lehigh, Northampton, and Carbon counties.";
+  "Family-owned HVAC contractor in Walnutport, PA. Heating, AC and refrigeration repair and installation throughout the Lehigh Valley. Call 610-704-4419.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
