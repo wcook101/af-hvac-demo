@@ -1,3 +1,4 @@
+import { TownLinks } from "@/components/TownLinks";
 import Link from "next/link";
 import { PinIcon } from "@/components/Icons";
 import { serviceAreas } from "@/lib/site";
@@ -43,6 +44,7 @@ export function ServiceArea() {
             </li>
           ))}
         </ul>
+        <TownLinks />
         <Link href="/service-area" className="mt-8 inline-flex text-sm font-semibold text-copper hover:underline">
           Explore the full service area
         </Link>
