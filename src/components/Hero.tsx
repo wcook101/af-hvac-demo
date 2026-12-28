@@ -10,7 +10,8 @@ export function Hero({ video = false }: { video?: boolean }) {
         src="/images/hero.jpg"
         alt="Technician inspecting a residential outdoor air conditioner beside a house."
         fill
-        priority
+        fetchPriority="high"
+        loading="eager"
         sizes="100vw"
         className="object-cover object-[66%_center] sm:object-[64%_48%] lg:object-[60%_58%]"
       />
