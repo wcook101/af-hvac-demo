@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { dealers } from "@/lib/site";
 
@@ -24,15 +25,16 @@ export function DealerBrands() {
           className="flex h-full flex-col rounded-3xl border border-white/10 bg-panel px-5 py-6 text-center shadow-xl shadow-black/10 sm:px-6 sm:py-8"
         >
           <div className="flex min-h-40 flex-1 items-center justify-center rounded-2xl bg-white px-5 py-6 sm:min-h-44">
-            <img
+            <Image
               src={dealer.logo}
               alt={dealer.name}
+              sizes="(max-width: 767px) 80vw, 300px"
               width={dealer.logoWidth}
               height={dealer.logoHeight}
               className={
                 dealer.name === "Ducane"
                   ? "h-28 w-auto max-w-full object-contain"
-                  : "h-auto max-h-24 w-auto max-w-full object-contain"
+                  : "h-24 w-full object-contain"
               }
             />
           </div>

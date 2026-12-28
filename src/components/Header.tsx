@@ -86,7 +86,7 @@ export function Header() {
         <Link
           href="/"
           aria-label="A&F HVAC — Back to Home"
-          className="min-w-0 cursor-pointer justify-self-start rounded-md"
+          className="aspect-[3/1] w-full min-w-0 cursor-pointer justify-self-start rounded-md min-[400px]:max-w-[260px] lg:w-[288px] lg:max-w-none xl:w-[336px] 2xl:w-[375px]"
           onClick={returnHome}
         >
           <Image
@@ -96,7 +96,7 @@ export function Header() {
             height={375}
             sizes="(min-width: 1024px) 375px, 260px"
             loading="eager"
-            className="h-auto w-auto max-h-none max-w-full object-contain object-left min-[400px]:max-w-[260px] lg:max-h-[96px] lg:max-w-[288px] xl:max-h-[112px] xl:max-w-[336px] 2xl:max-h-[125px] 2xl:max-w-[375px]"
+            className="h-full w-full object-contain object-left"
           />
         </Link>
 
