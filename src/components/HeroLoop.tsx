@@ -56,6 +56,9 @@ export function HeroLoop() {
 
     // Only request video after checking motion and network preferences.
     if (!node.hasAttribute("src")) {
+      // Reuse the responsive image already selected by the browser as the video poster.
+      const still = node.previousElementSibling;
+      if (still instanceof HTMLImageElement && still.currentSrc) node.poster = still.currentSrc;
       node.src = window.matchMedia("(max-width: 767px)").matches
         ? "/videos/hero-mobile-v2.mp4"
         : "/videos/hero-desktop-v2.mp4";
