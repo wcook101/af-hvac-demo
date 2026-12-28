@@ -1,3 +1,4 @@
+import { TownLinks } from "@/components/TownLinks";
 import Link from "next/link";
 import { PinIcon } from "@/components/Icons";
 import { PageCta } from "@/components/PageCta";
@@ -80,6 +81,7 @@ export default function ServiceAreaPage() {
               outside the busier parts of the valley, and treats Lehigh County as home territory.
             </p>
           </div>
+          <TownLinks county="Lehigh County" />
         </div>
       </section>
 
@@ -95,8 +97,7 @@ export default function ServiceAreaPage() {
           </div>
           <div className="mt-5 max-w-3xl space-y-4 text-lg leading-relaxed text-muted">
             <p>
-              Northampton County neighbors the company&apos;s Walnutport base, and A&amp;F HVAC serves
-              it with the full set of confirmed services. That includes heating and air conditioning
+              Walnutport is our home base in Northampton County. We provide heating and air conditioning
               repairs, ongoing service and maintenance, and installation when equipment needs to be
               replaced or added.
             </p>
@@ -108,6 +109,7 @@ export default function ServiceAreaPage() {
               property sits.
             </p>
           </div>
+          <TownLinks county="Northampton County" />
         </div>
       </section>
 
@@ -168,6 +170,7 @@ export default function ServiceAreaPage() {
               .
             </p>
           </div>
+          <TownLinks county="Carbon County" />
         </div>
       </section>
 

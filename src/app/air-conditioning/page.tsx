@@ -1,3 +1,4 @@
+import { TownLinks } from "@/components/TownLinks";
 import Image from "next/image";
 import Link from "next/link";
 import { DealerSection } from "@/components/Dealers";
@@ -142,6 +143,7 @@ export default function AirConditioningPage() {
           </Link>{" "}
           may be available for qualifying major installation projects.
         </p>
+        <TownLinks />
       </PageSection>
 
       <PageCta
